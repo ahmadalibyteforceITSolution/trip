@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "vercel-build": "DATABASE_URL=\"${DATABASE_URL:-file:./dev.db}\" npx prisma generate && DATABASE_URL=\"${DATABASE_URL:-file:./dev.db}\" npx prisma db push && DATABASE_URL=\"${DATABASE_URL:-file:./dev.db}\" npx tsx prisma/seed.ts && npx tsc && mkdir -p public",
+    "vercel-build": "DATABASE_URL=\"${DATABASE_URL:-file:./dev.db}\" npx prisma generate && DATABASE_URL=\"${DATABASE_URL:-file:./dev.db}\" npx prisma db push && DATABASE_URL=\"${DATABASE_URL:-file:./dev.db}\" npx tsx prisma/seed.ts && npx tsc && mkdir -p public && echo tripjodo-backend > public/health.txt",
     "start": "node dist/index.js",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",

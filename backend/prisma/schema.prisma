@@ -1,0 +1,114 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Package {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  destination    String
+  durationDays   Int
+  pricePerPerson Float
+  currency       String        @default("GBP")
+  availableDates String
+  videoUrl       String
+  heroImageUrl   String
+  summary        String
+  itineraryJson  String
+  inclusionsJson String
+  extrasJson     String
+  isPublished    Boolean       @default(true)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  picks          CreatorPick[]
+  enquiries      Enquiry[]
+  bookings       Booking[]
+}
+
+model Creator {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  name           String
+  handle         String
+  location       String
+  bio            String
+  personalNote   String
+  referralCode   String        @unique
+  commissionRate Float         @default(0.08)
+  isActive       Boolean       @default(true)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  picks          CreatorPick[]
+  enquiries      Enquiry[]
+  bookings       Booking[]
+}
+
+model CreatorPick {
+  id          String   @id @default(cuid())
+  creatorId   String
+  packageId   String
+  slot        String   // FEATURED | ALTERNATIVE_1 | ALTERNATIVE_2
+  creatorNote String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  creator     Creator  @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  package     Package  @relation(fields: [packageId], references: [id], onDelete: Cascade)
+
+  @@unique([creatorId, slot])
+  @@unique([creatorId, packageId])
+}
+
+model Enquiry {
+  id             String    @id @default(cuid())
+  referenceCode  String    @unique
+  type           String    // QUOTE | CHANGE_ONE_THING | SUGGEST_TRIP
+  creatorId      String
+  packageId      String?
+  referralId     String
+  travellerName  String
+  travellerEmail String
+  travellerPhone String
+  partySize      Int       @default(2)
+  preferredDates String    @default("")
+  message        String    @default("")
+  consentGiven   Boolean
+  consentAt      DateTime
+  status         String    @default("NEW") // NEW | CONTACTED | QUOTED | BOOKED | CLOSED
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  creator        Creator   @relation(fields: [creatorId], references: [id])
+  package        Package?  @relation(fields: [packageId], references: [id])
+  bookings       Booking[]
+}
+
+model Booking {
+  id               String   @id @default(cuid())
+  bookingReference String   @unique
+  enquiryId        String?
+  creatorId        String
+  packageId        String
+  referralId       String
+  travellerName    String
+  totalAmount      Float
+  currency         String   @default("GBP")
+  commissionAmount Float
+  status           String   @default("CONFIRMED") // CONFIRMED | PAID | FULFILLED | CANCELLED
+  notes            String   @default("")
+  bookedAt         DateTime @default(now())
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  enquiry          Enquiry? @relation(fields: [enquiryId], references: [id])
+  creator          Creator  @relation(fields: [creatorId], references: [id])
+  package          Package  @relation(fields: [packageId], references: [id])
+}

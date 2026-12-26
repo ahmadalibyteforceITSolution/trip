@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root {
+  --sa-canvas: #F2F7FC;
+  --sa-paper: #FFFFFF;
+  --sa-cream: #E4EFFA;
+  --sa-line: #C9DDF0;
+  --sa-ink: #0A1D37;
+  --sa-umber: #123962;
+  --sa-stone: #4E6785;
+  --hq-gold: #8FD3FE;
+  --hq-gold-light: #6BC4FC;
+  --hq-gold-border: #5EB8F5;
+  --hq-gold-dark: #9BB5D1;
+  --hq-bronze: #155A9C;
+  --hq-bronze-light: #1E74C6;
+  --tecture-dark: #0A1D37;
+  --tecture-dark-card: #122B4D;
+  --tecture-dark-border: rgba(201, 221, 240, 0.18);
+}
+
+@theme inline {
+  --color-canvas: var(--sa-canvas);
+  --color-paper: var(--sa-paper);
+  --color-cream: var(--sa-cream);
+  --color-line: var(--sa-line);
+  --color-ink: var(--sa-ink);
+  --color-umber: var(--sa-umber);
+  --color-stone: var(--sa-stone);
+  --color-gold: var(--hq-gold);
+  --color-gold-light: var(--hq-gold-light);
+  --font-sans: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-display: var(--font-libre-caslon), "Libre Caslon Text", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--sa-canvas);
+  color: var(--sa-ink);
+  font-family: var(--font-archivo), "Archivo", system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-libre-caslon), "Libre Caslon Text", Georgia, serif;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #E0F2FE 0%, #7DD3FC 52%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tecture-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+.tecture-card {
+  background-color: var(--sa-paper);
+  border: 1px solid var(--sa-line);
+  border-radius: 0.875rem;
+  box-shadow: 0 20px 45px -32px rgba(10, 29, 55, 0.24);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.tecture-card:hover {
+  border-color: #1E74C6;
+  box-shadow: 0 26px 55px -30px rgba(10, 29, 55, 0.34);
+}
+
+.tecture-btn-gold {
+  background-color: #8FD3FE;
+  color: #0A1D37;
+  border: 1px solid #5EB8F5;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  transition: all 0.25s ease;
+}
+
+.tecture-btn-gold:hover {
+  background-color: #6BC4FC;
+  box-shadow: 0 12px 28px -8px rgba(56, 189, 248, 0.45);
+  transform: translateY(-1px);
+}
+
+.tecture-btn-dark {
+  background-color: #0A1D37;
+  color: #F2F7FC;
+  border: 1px solid #0A1D37;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  transition: all 0.25s ease;
+}
+
+.tecture-btn-dark:hover {
+  background-color: #123962;
+  border-color: #123962;
+  transform: translateY(-1px);
+}
+
+.tecture-btn-outline {
+  background-color: transparent;
+  color: #0A1D37;
+  border: 1px solid rgba(10, 29, 55, 0.26);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  transition: all 0.25s ease;
+}
+
+.tecture-btn-outline:hover {
+  background-color: #8FD3FE;
+  border-color: #5EB8F5;
+  color: #0A1D37;
+}
+
+.tecture-btn-outline-light {
+  background-color: transparent;
+  color: #F2F7FC;
+  border: 1px solid rgba(242, 247, 252, 0.35);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  transition: all 0.25s ease;
+}
+
+.tecture-btn-outline-light:hover {
+  background-color: #8FD3FE;
+  border-color: #8FD3FE;
+  color: #0A1D37;
+}
+
+.hero-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(10, 29, 55, 0.92) 0%,
+    rgba(18, 57, 98, 0.72) 55%,
+    rgba(18, 57, 98, 0.42) 100%
+  );
+}

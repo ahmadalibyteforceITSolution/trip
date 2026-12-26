@@ -28,8 +28,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${libreCaslon.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#F2F7FC] text-[#0A1D37] antialiased selection:bg-[#8FD3FE] selection:text-[#0A1D37]">
+    <html
+      lang="en"
+      className={`${archivo.variable} ${libreCaslon.variable}`}
+      suppressHydrationWarning
+    >
+      <body
+        className="min-h-screen flex flex-col bg-[#F2F7FC] text-[#0A1D37] antialiased selection:bg-[#8FD3FE] selection:text-[#0A1D37]"
+        suppressHydrationWarning
+      >
         <SiteHeader />
         <main className="flex-1 w-full pt-20">{children}</main>
 

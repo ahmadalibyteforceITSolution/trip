@@ -11,14 +11,40 @@ import { agencyRouter } from "./routes/agency";
 
 export const app = express();
 
+const allowedOrigins = Array.from(
+  new Set([
+    ...env.frontendUrl
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean),
+    "http://localhost:3000",
+  ])
+);
+
 app.use(
   cors({
-    origin: env.frontendUrl,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(null, false);
+    },
     credentials: true,
   })
 );
 app.use(cookieParser());
 app.use(express.json({ limit: "1mb" }));
+
+app.get("/", (_req, res) => {
+  res.json({
+    status: "ok",
+    service: "tripjodo-backend",
+    version: "3.0",
+    health: "/api/health",
+    storefronts: "/api/storefronts",
+  });
+});
 
 app.use("/api/health", healthRouter);
 app.use("/api/auth", authRouter);

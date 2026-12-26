@@ -12,7 +12,9 @@ function resolveDatabaseUrl(): string | undefined {
     const tmpDbPath = "/tmp/tripjodo.db";
     if (!fs.existsSync(tmpDbPath)) {
       const candidates = [
+        "/var/task/prisma/dev.db",
         path.resolve(process.cwd(), "prisma/dev.db"),
+        path.resolve(__dirname, "../prisma/dev.db"),
         path.resolve(__dirname, "../../prisma/dev.db"),
       ];
       for (const candidate of candidates) {
